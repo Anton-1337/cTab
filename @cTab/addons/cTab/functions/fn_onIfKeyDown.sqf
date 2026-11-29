@@ -67,11 +67,17 @@ if (_dikCode == DIK_DELETE && {cTabCursorOnMap}) exitWith {
 	_currentMapType = [_displayName,"mapType"] call cTab_fnc_getSettings;
 	_currentMapTypeIndex = [_mapTypes,_currentMapType] call BIS_fnc_findInPairs;
 	_ctrlScreen = _display displayCtrl (_mapTypes select _currentMapTypeIndex select 1);
-	_markerIndex = [_ctrlScreen,cTabMapCursorPos] call cTab_fnc_findUserMarker;
-	if (_markerIndex != -1) then {
-		[call cTab_fnc_getPlayerEncryptionKey,_markerIndex] call cTab_fnc_deleteUserMarker;
+
+	// Check for valid user marker (should take priority over lines when deleting)
+	_markerTransactionId = [_ctrlScreen, cTabMapCursorPos] call cTab_fnc_findUserMarker;
+	if (_markerTransactionId > -1) then {
+		[call cTab_fnc_getPlayerEncryptionKey, _markerTransactionId] call cTab_fnc_deleteUserMarker;
 	} else {
-		[_ctrlScreen] call cTab_fnc_mapDrawing_DeleteNearest;
+		// Check for valid user line (no marker was found)
+		_lineTransactionId = [_ctrlScreen] call cTab_fnc_findUserLine;
+		if (_lineTransactionId > -1) then {
+			[call cTab_fnc_getPlayerEncryptionKey, _lineTransactionId] call cTab_fnc_deleteUserLine;
+		};
 	};
 	true
 };

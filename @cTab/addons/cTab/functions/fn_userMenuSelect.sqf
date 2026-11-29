@@ -89,7 +89,7 @@ call {
 			ctrlSetFocus _ctrlTextBox;
 		} else {
 			// Ctrl is not held down, so create the marker without any custom marker text
-			[call cTab_fnc_getPlayerEncryptionKey,cTabUserSelIcon] call cTab_fnc_addUserMarker;
+			[call cTab_fnc_getPlayerEncryptionKey, -1, cTabUserSelIcon] call cTab_fnc_addUserMarker;
 		};
 	};
 	

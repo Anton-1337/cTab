@@ -28,15 +28,9 @@ if (isArray (ConfigFile >> "cTab_settings" >> "cTab_helmetClass_has_HCam")) then
 };
 publicVariable "cTab_helmetClass_has_HCam_server";
 
-// define queue for markers to be processed and broadcast it
-cTab_queue_Markers = [];
-publicVariable "cTab_queue_Markers";
+cTab_UserMarkers = [];
+cTab_UserLines = [];
 
-// define queue for drawn lines to be processed and broadcast it
-cTab_queue_Lines = [];
-publicVariable "cTab_queue_Lines";
-
-cTab_userMarkerLists = [];
 cTab_userLinesTransactionId = -1;
 cTab_userMarkerTransactionId = -1;
 

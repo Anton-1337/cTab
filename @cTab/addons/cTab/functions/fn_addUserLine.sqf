@@ -9,46 +9,37 @@
 	
 	Parameters:
 		0: STRING  - Encryption Key for this line
-		1: ARRAY   - Strokes
-	Optional:
-		2: INTEGER - Transaction ID
+		1: INTEGER - Transaction ID
+		2: INTEGER - Color
+		3: INTEGER - Thickness
+		4: ARRAY   - Strokes
 	
 	Returns:
 		BOOLEAN - Always TRUE
 	
 	Example:
-		// Client requesting line addition and server receiving request
-		["bluefor",[21,[[1714.35,5716.82],[1713.12,5720.65]]]] call cTab_fnc_addUserLine;
-		
-		// Client receiving line addition (from server)
-		["bluefor",[21,[[1714.35,5716.82],[1713.12,5720.65]]],157] call cTab_fnc_addUserLine;
+		["bluefor",21,[0,1,1,1],16,[[1714.35,5716.82],[1713.12,5720.65]]] call cTab_fnc_addUserLine;
 */
 
-private ["_encryptionKey","_strokes", "_color", "_thickness", "_transactionId"];
+params ["_encryptionKey", "_transactionId", "_color", "_thickness", "_strokes"];
 
-_encryptionKey = _this select 0;
-_strokes = _this select 1;
-_color = _this select 2;
-_thickness = _this select 3;
-_transactionId = _this select 4; // not set when initiated from client
+// If received on the server
+if (isServer) exitWith {
+	// Increase transaction ID
+	cTab_userLinesTransactionId = cTab_userLinesTransactionId + 1;
+	_transactionId = cTab_userLinesTransactionId;
 
-call {
-	// If received on the server
-	if (isServer) exitWith {
-		if (isNil "_transactionId") then {
-			// Increase transaction ID
-			cTab_userLinesTransactionId = cTab_userLinesTransactionId + 1;
-			_transactionId = cTab_userLinesTransactionId;
+	// Store on server
+	cTab_UserLines pushBack [_encryptionKey, _transactionId, _color, _thickness, _strokes];
+	
+	// Send the new line to all connected clients. Support local play for easy testing.
+	private _target = [0, -2] select isDedicated;
+	[_encryptionKey, _transactionId, _color, _thickness, _strokes] remoteExec ["cTab_fnc_onUserAddedLine", _target, false];
+};
 
-			cTab_queue_Lines pushBack [_encryptionKey,[_transactionId,_strokes,_color,_thickness]];
-			publicVariable "cTab_queue_Lines";
-		};
-	};
-
-	// If received on a client, to be sent to the server
-	if (hasInterface) then {
-		[_this,"cTab_fnc_addUserLine",false,false,true] call bis_fnc_MP;
-	};
+// Client sends request to server
+if (hasInterface) then {
+	[_encryptionKey, _transactionId, _color, _thickness, _strokes] remoteExec ["cTab_fnc_addUserLine", 2, false];
 };
 
 true

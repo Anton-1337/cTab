@@ -24,10 +24,12 @@ class cTab_microDAGR_dlg
 	{
 		class screen: cTab_microDAGR_RscMapControl
 		{
-			onDraw = "nop = _this call cTabOnDrawbftmicroDAGRdlg;";
-			onMouseMoving = "cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 			// set initial map scale
 			scaleDefault = "(missionNamespace getVariable 'cTabMapScale') * 0.86 / (safezoneH * 0.8)";
+			
+			onDraw = "nop = _this call cTabOnDrawbftmicroDAGRdlg;";
+			onMouseButtonDblClick = "_ok = [3300,_this] execVM '\cTab\shared\cTab_markerMenu_load.sqf';";
+			onMouseMoving = "cTabCursorOnMap = _this select 3;cTabMapCursorPos = _this select 0 ctrlMapScreenToWorld [_this select 1,_this select 2];";
 		};
 		class screenTopo: screen
 		{

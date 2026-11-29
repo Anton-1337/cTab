@@ -9,44 +9,37 @@
 
 	Parameters:
 		0: STRING  - Encryption Key for this line
-		1: INTEGER - Index position of line to delete
-	Optional:
-		2: INTEGER - Transaction ID
+		1: INTEGER - Transaction ID
 	
 	Returns:
 		BOOLEAN - TRUE
 	
 	Example:
-		// Client requesting line deletion and server receiving request
-		["bluefor",5] call cTab_fnc_deleteUserLine;
-		
-		// Client receiving request for line deletion (from server)
-		["bluefor",5,158] call cTab_fnc_deleteUserLine;
+		["bluefor", 5] call cTab_fnc_deleteUserLine;
 */
 
-private ["_encryptionKey","_lineIndex","_transactionId"];
+params ["_encryptionKey", "_transactionId"];
 
-_encryptionKey = _this select 0;
-_lineIndex = _this select 1;
-_transactionId = _this select 2; // not set when initiated from client
+// If received on the server
+if (isServer) exitWith {
+	{
+		_x params ["_lineEncryptionKey", "_lineTransactionId"];
 
-call {
-	// If received on the server
-	if (isServer) exitWith {
-		{
-			// _x: ["c",[0,[[2435.89,1473.67],1,2,2,"12:00",wpl]]]
-			if ((_x select 0) == _encryptionKey && _forEachIndex == _lineIndex) exitWith {
-				cTab_queue_Lines deleteAt _forEachIndex;
-			};
-		} forEach cTab_queue_Lines;
-		
-		publicVariable "cTab_queue_Lines";
-	};
-	
-	// If received on a client, to be sent to the server
-	if (hasInterface) then {
-		[_this,"cTab_fnc_deleteUserLine",false,false,true] call bis_fnc_MP;
-	};
+		if ((_lineEncryptionKey == _encryptionKey) && (_lineTransactionId == _transactionId)) exitWith {
+			cTab_UserLines deleteAt _forEachIndex;
+
+			// Send the new line to all connected clients. Support local play for easy testing.
+			private _target = [0, -2] select isDedicated;
+			[_encryptionKey, _transactionId] remoteExec ["cTab_fnc_onUserDeletedLine", _target, false];
+
+			break;
+		};
+	} forEach cTab_UserLines;
+};
+
+// If received on a client, to be sent to the server
+if (hasInterface) then {
+	[_encryptionKey, _transactionId] remoteExec ["cTab_fnc_deleteUserLine", 2];
 };
 
 true

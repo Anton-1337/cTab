@@ -9,7 +9,7 @@
 
 	Parameters:
 		0: STRING  - Encryption Key for this marker
-		1: INTEGER - Index position of marker to delete
+		1: INTEGER - Transaction ID of marker to delete
 	Optional:
 		2: INTEGER - Transaction ID
 	
@@ -17,36 +17,32 @@
 		BOOLEAN - TRUE
 	
 	Example:
-		// Client requesting marker deletion and server receiving request
-		["bluefor",5] call cTab_fnc_deleteUserMarker;
-		
-		// Client receiving request for marker deletion (from server)
-		["bluefor",5,158] call cTab_fnc_deleteUserMarker;
+		["bluefor", 5] call cTab_fnc_deleteUserMarker;
 */
 
-private ["_encryptionKey","_markerIndex","_transactionId","_userMarkerList","_removeIndex"];
+params ["_encryptionKey","_transactionId"];
 
-_encryptionKey = _this select 0;
-_markerIndex = _this select 1;
-_transactionId = _this select 2; // not set when initiated from client
-
-call {
-	// If received on the server
-	if (isServer) exitWith {
-		{
-			// _x: ["c",[0,[[2435.89,1473.67],1,2,2,"12:00",wpl]]]
-			if ((_x select 0) == _encryptionKey && (_x select 1 select 0) == _markerIndex) exitWith {
-				cTab_queue_Markers deleteAt _forEachIndex;
-			};
-		} forEach cTab_queue_Markers;
+// If received on the server
+if (isServer) exitWith {
+	{
+		// _x: ["c",0,[[2435.89,1473.67],1,2,2,"12:00",wpl]]
+		_x params ["_markerEncryptionKey", "_markerTransactionId"];
 		
-		publicVariable "cTab_queue_Markers";
-	};
-	
-	// If received on a client, to be sent to the server
-	if (hasInterface) then {
-		[_this,"cTab_fnc_deleteUserMarker",false,false,true] call bis_fnc_MP;
-	};
+		if ((_markerEncryptionKey == _encryptionKey) && (_markerTransactionId == _transactionId)) exitWith {
+			cTab_UserMarkers deleteAt _forEachIndex;
+
+			// Send the new line to all connected clients. Support local play for easy testing.
+			private _target = [0, -2] select isDedicated;
+			[_encryptionKey, _transactionId] remoteExec ["cTab_fnc_onUserDeletedMarker", _target, false];
+			
+			break;
+		};
+	} forEach cTab_UserMarkers;
+};
+
+// If received on a client, to be sent to the server
+if (hasInterface) then {
+	[_encryptionKey, _transactionId] remoteExec ["cTab_fnc_deleteUserMarker", 2];
 };
 
 true

@@ -35,7 +35,7 @@
 		[[1714.35,5716.82],0,0,0,"12:00"] call cTab_fnc_translateUserMarker;
 */
 
-params ["_markerData"];
+params ["_markerData", "_highlight"];
 
 private ["_pos","_markerIcon","_texture1","_markerSize","_texture2","_markerDir","_dir","_text","_align"];
 
@@ -77,6 +77,7 @@ _texture1 = call {
 };
 
 _color = call {
+	if (_highlight) exitWith {cTabTADhighlightColour};
 	if ((count _markerData) > 6) exitWith {_markerData select 6};
 	if (_markerIcon < 20) exitWith {cTabColorRed};
 	if (_markerIcon < 30) exitWith {cTabColorGreen};
