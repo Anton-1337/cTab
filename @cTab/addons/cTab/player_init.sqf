@@ -20,8 +20,16 @@ cTabDropdownSelectedMapDrawingColor = [0, 0, 0, 1];
 cTabDropdownSelectedMapDrawingThickness = 16;
 
 // Set up user markers and lines
-cTab_UserMarkers = [];
 cTab_UserLines = [];
+cTab_UserMarkers = [];
+
+// Fetch user lines and markers from the server
+[] spawn {
+    waitUntil { !isNull player };
+
+    [] remoteExec ["cTab_fnc_requestUserLines", 2];
+    [] remoteExec ["cTab_fnc_requestUserMarkers", 2];
+};
 
 // Wait until the main map display (ID 12) is created
 [] spawn {

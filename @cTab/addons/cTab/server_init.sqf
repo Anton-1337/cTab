@@ -28,8 +28,8 @@ if (isArray (ConfigFile >> "cTab_settings" >> "cTab_helmetClass_has_HCam")) then
 };
 publicVariable "cTab_helmetClass_has_HCam_server";
 
-cTab_UserMarkers = [];
 cTab_UserLines = [];
+cTab_UserMarkers = [];
 
 cTab_userLinesTransactionId = -1;
 cTab_userMarkerTransactionId = -1;

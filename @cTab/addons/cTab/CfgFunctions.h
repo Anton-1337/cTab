@@ -54,6 +54,8 @@ class CfgFunctions
 			class processCuratorKey{};
 			class processNotifications{};
 			class remoteControlUav{};
+      class requestUserLines{};
+      class requestUserMarkers{};
 			class setInterfacePosition{};
 			class setSettings{};
 			class setToPairs{};
