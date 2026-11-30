@@ -58,6 +58,7 @@ _texture1 = call {
 	if (_markerIcon == 11) exitWith {"\cTab\img\o_inf_mat.paa"};
 	if (_markerIcon == 12) exitWith {"\cTab\img\o_inf_mmortar.paa"};
 	if (_markerIcon == 13) exitWith {"\cTab\img\o_inf_aa.paa"};
+	if (_markerIcon == 14) exitWith {"\A3\ui_f\data\map\markers\nato\o_installation.paa"};
 
 	if (_markerIcon == 20) exitWith {"\A3\ui_f\data\map\markers\military\join_CA.paa"};
 	if (_markerIcon == 21) exitWith {"\A3\ui_f\data\map\markers\military\circle_CA.paa"};
