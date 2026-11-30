@@ -42,65 +42,8 @@ cTab_UserMarkers = [];
 
 		[_control,false] call cTab_fnc_drawUserLines;
 		[_control,false] call cTab_fnc_drawUserMarkers;
-		[_control,0] call cTab_fnc_drawBftMarkers;
-
-		// private _playerEncryptionKey = call cTab_fnc_getPlayerEncryptionKey;
-        
-        // // Read the latest synced arrays every frame the map is visible
-
-		// // Markers
-        // {
-		// 	// ["c",0,[[2466.54,1482.82],2,3,2,"12:00",wpl]]
-        //     _x params ["_encryptionKey", "_transactionId", "_markerData"];
-			
-		// 	if (_encryptionKey == _playerEncryptionKey) then {
-		// 		// [0,[2466.54,1482.82],2,3,2,"12:00",wpl]
-		// 		_translatedUserMarker = [_markerData] call cTab_fnc_translateUserMarker;
-
-		// 		// [[2451.02,1484.02],"\A3\ui_f\data\map\markers\nato\o_mech_inf.paa","\A3\ui_f\data\map\markers\nato\group_1.paa",45,[0.5,0,0,1],"12:00","left"]
-		// 		_translatedUserMarker params ["_pos", "_texture1", "_texture2", "_dir", "_colour", "_text", "_align"];
-				
-		// 		// Draw the custom icon
-		// 		_control drawIcon [_texture1, _colour, _pos, cTabIconSize, cTabIconSize, 0, _text, 0, cTabTxtSize, "TahomaB", _align];
-				
-		// 		if (_texture2 != "") then {
-		// 			_control drawIcon [_texture2, _colour, _pos, cTabGroupOverlayIconSize, cTabGroupOverlayIconSize, 0, "", 0, cTabTxtSize, "TahomaB", "right"];
-		// 		};
-
-		// 		if (_dir < 360) then {
-		// 			_arrowLength = cTabUserMarkerArrowSize * ctrlMapScale _control;
-		// 			_secondPos = [_pos, _arrowLength, _dir] call BIS_fnc_relPos;
-		// 			_control drawArrow [_pos, _secondPos, _colour];
-		// 		};
-		// 	};
-        // } forEach cTab_UserMarkers;
-		
-		// // Lines
-		// {
-		// 	// _x: ["c",0,[0,0,1,1],32,[[2431.51,1502.33],[2432.3,1500.74],[2434.69,1499.54],[2437.48,1497.95],[2440.66,1495.96],[2444.25,1494.77],[2449.02,1492.38]]]
-		// 	_x params ["_encryptionKey", "_transactionId", "_color", "_thickness", "_strokes"];
-
-		// 	if (_encryptionKey == _playerEncryptionKey) then {
-		// 		for "_i" from 0 to (count _strokes - 2) do {
-		// 			_control drawLine [_strokes select _i, _strokes select (_i + 1), _color, _thickness];
-		// 		};
-		// 	};
-		// } forEach cTab_UserLines;
     }];
 };
-
-// "cTab_UserMarkers" addPublicVariableEventHandler {
-//     params ["_varName", "_value"];
-//     // Update UI, markers, or local state on the client
-//     _cntrlScreen = _this select 0;
-// 	_display = ctrlParent _cntrlScreen;
-	
-// 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
-// 	cTabMapScale = ctrlMapScale _cntrlScreen;
-
-// 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
-// 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
-// };
 
 // Set up side specific encryption keys
 if (isNil "cTab_encryptionKey_west") then {
