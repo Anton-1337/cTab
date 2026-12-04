@@ -63,9 +63,9 @@ class cTab_microDAGR_dlg
 			### Overlays ###
 		*/
 		// ---------- COLOURS ------------
-		class colours: cTab_microDAGR_colorDropdown {};
+		// class colours: cTab_microDAGR_colorDropdown {}; // Disabled on the MicroDAGR
 		// ---------- THICKNESS ------------
-		class thickness: cTab_microDAGR_colorThickness {};
+		// class thickness: cTab_microDAGR_colorThickness {}; // Disabled on the MicroDAGR
 		// ---------- LOADING ------------
 		class loadingtxt: cTab_microDAGR_loadingtxt {};
 		// ---------- BRIGHTNESS ------------
