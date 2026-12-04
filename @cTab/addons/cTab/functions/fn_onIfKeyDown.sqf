@@ -68,17 +68,20 @@ if (_dikCode == DIK_DELETE && {cTabCursorOnMap}) exitWith {
 	_currentMapTypeIndex = [_mapTypes,_currentMapType] call BIS_fnc_findInPairs;
 	_ctrlScreen = _display displayCtrl (_mapTypes select _currentMapTypeIndex select 1);
 
-	// Check for valid user marker (should take priority over lines when deleting)
-	_markerTransactionId = [_ctrlScreen, cTabMapCursorPos] call cTab_fnc_findUserMarker;
-	if (_markerTransactionId > -1) then {
-		[call cTab_fnc_getPlayerEncryptionKey, _markerTransactionId] call cTab_fnc_deleteUserMarker;
-	} else {
-		// Check for valid user line (no marker was found)
-		_lineTransactionId = [_ctrlScreen] call cTab_fnc_findUserLine;
-		if (_lineTransactionId > -1) then {
-			[call cTab_fnc_getPlayerEncryptionKey, _lineTransactionId] call cTab_fnc_deleteUserLine;
+	if (ctrlIDD ctrlParent _ctrlScreen != 1776134) then {
+		// Check for valid user marker (should take priority over lines when deleting)
+		_markerTransactionId = [_ctrlScreen, cTabMapCursorPos] call cTab_fnc_findUserMarker;
+		if (_markerTransactionId > -1) then {
+			[call cTab_fnc_getPlayerEncryptionKey, _markerTransactionId] call cTab_fnc_deleteUserMarker;
+		} else {
+			// Check for valid user line (no marker was found)
+			_lineTransactionId = [_ctrlScreen] call cTab_fnc_findUserLine;
+			if (_lineTransactionId > -1) then {
+				[call cTab_fnc_getPlayerEncryptionKey, _lineTransactionId] call cTab_fnc_deleteUserLine;
+			};
 		};
 	};
+
 	true
 };
 

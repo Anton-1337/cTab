@@ -40,8 +40,8 @@ cTab_UserMarkers = [];
     _regularMapCtrl ctrlAddEventHandler ["Draw", {
         params ["_control"];
 
-		[_control,false] call cTab_fnc_drawUserLines;
-		[_control,false] call cTab_fnc_drawUserMarkers;
+      [_control,false] call cTab_fnc_drawUserLines;
+      [_control,false] call cTab_fnc_drawUserMarkers;
     }];
 };
 

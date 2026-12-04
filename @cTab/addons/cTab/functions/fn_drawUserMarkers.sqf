@@ -30,7 +30,7 @@
 params ["_control", "_highlight"];
 
 _playerEncryptionKey = call cTab_fnc_getPlayerEncryptionKey;
-_cursorMarkerTransactionId = if (_highlight) then {[_control, cTabMapCursorPos] call cTab_fnc_findUserMarker} else {-1};
+_cursorMarkerTransactionId = if (ctrlIDD ctrlParent _control != 1776134 && _highlight) then {[_control, cTabMapCursorPos] call cTab_fnc_findUserMarker} else {-1};
 
 // Read the latest synced array every frame the map is visible
 {
