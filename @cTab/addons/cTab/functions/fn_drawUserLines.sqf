@@ -42,4 +42,12 @@ private _cursorMarkerTransactionId = if (ctrlIDD ctrlParent _control != 1776134 
 	};
 } forEach cTab_UserLines;
 
+// Draw player strokes while drawing
+if (player getVariable ["cTab_MapDrawing_isDrawing", false]) then {
+    private _strokes = player getVariable ["cTab_MapDrawing_currentStroke", []];
+    for "_i" from 0 to (count _strokes - 2) do {
+        _control drawLine [_strokes select _i, _strokes select (_i + 1), cTabDropdownSelectedMapDrawingColor, cTabDropdownSelectedMapDrawingThickness];
+    };
+};
+
 true

@@ -59,4 +59,9 @@ _cursorMarkerTransactionId = if (ctrlIDD ctrlParent _control != 1776134 && _high
 	};
 } forEach cTab_UserMarkers;
 
+// Draw player cursor position while drawing
+if (player getVariable ["cTab_MapDrawing_isDrawing", false]) then {
+    _control drawIcon ["\A3\ui_f\data\map\markers\military\dot_CA.paa", cTabTADhighlightColour, player getVariable ["cTab_MapDrawing_cursorPos", [0,0]], cTabIconSize, cTabIconSize, 0, "", 0, cTabTxtSize, "TahomaB", "center"];
+};
+
 true
