@@ -211,7 +211,7 @@ if (isNil "_mode") then {
 						IDC_CTAB_NOTIFICATION
 					]
 				};
-				if (_displayName in ["cTab_FBCB2_dlg","cTab_TAD_dlg"]) exitWith {
+				if (_displayName in ["cTab_FBCB2_dlg","cTab_TAD_dlg","cTab_microDAGR_dlg"]) exitWith {
 					[
 						IDC_USRMN_IGUI_MAIN,
 						

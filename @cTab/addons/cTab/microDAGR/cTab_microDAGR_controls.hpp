@@ -134,7 +134,7 @@ class cTab_microDAGR_RscMapControl: cTab_RscMapControl
 	ptsPerSquareRoad = QUOTE(1.5 / cTab_microDAGR_DLGtoDSP_fctr);		// roads
 	ptsPerSquareObj = QUOTE(4 / cTab_microDAGR_DLGtoDSP_fctr);		// other objects
 
-	onLoad = "_this call cTab_fnc_mapDrawing_OnLoad;";
+	// onLoad = "_this call cTab_fnc_mapDrawing_OnLoad;"; // Disabled on the MicroDAGR
 
 	/*
 	// replace CustomMark with wedding cake icon

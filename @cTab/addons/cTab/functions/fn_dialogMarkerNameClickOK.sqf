@@ -11,7 +11,7 @@ if (_text != "") then {
 };
 
 // Send cTabUserSelIcon to server
-[call cTab_fnc_getPlayerEncryptionKey,cTabUserSelIcon] call cTab_fnc_addUserMarker;
+[call cTab_fnc_getPlayerEncryptionKey, -1, cTabUserSelIcon] call cTab_fnc_addUserMarker;
 
 // Close the pop-up (1 = OK, 2 = Cancel)
 _popupDisplay closeDisplay 1;
