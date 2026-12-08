@@ -19,16 +19,16 @@ cTabRscLayerMailNotification = ["cTab_mailNotification"] call BIS_fnc_rscLayer;
 cTabDropdownSelectedMapDrawingColor = [0, 0, 0, 1];
 cTabDropdownSelectedMapDrawingThickness = 16;
 
-// Set up user markers
-cTab_userMarkerTransactionId = -1;
-cTab_userMarkerLists = [];
-[] call cTab_fnc_getUserMarkerList;
+// Set up user markers and lines
+cTab_UserLines = [];
+cTab_UserMarkers = [];
 
-if (isNil "cTab_queue_Markers") then {
-    cTab_queue_Markers = [];
-};
-if (isNil "cTab_queue_Lines") then {
-    cTab_queue_Lines = [];
+// Fetch user lines and markers from the server
+[] spawn {
+    waitUntil { !isNull player };
+
+    [] remoteExec ["cTab_fnc_requestUserLines", 2];
+    [] remoteExec ["cTab_fnc_requestUserMarkers", 2];
 };
 
 // Wait until the main map display (ID 12) is created
@@ -39,76 +39,11 @@ if (isNil "cTab_queue_Lines") then {
     
     _regularMapCtrl ctrlAddEventHandler ["Draw", {
         params ["_control"];
-        
-        // Read the latest synced array every frame the map is visible
-        {
-			// ["c",[0,[[2466.54,1482.82],2,3,2,"12:00",wpl]]]
-            _x params ["_transactionId", "_data"];
-			
-			// [0,[[2466.54,1482.82],2,3,2,"12:00",wpl]]
-			_translatedUserMarker = [_data select 1] call cTab_fnc_translateUserMarker;
 
-			/*
-				[_markerData] call cTab_fnc_translateUserMarker
-				---
-				Index 0: ARRAY  - marker position
-				Index 1: STRING - path to marker icon
-				Index 2: STRING - path to marker size icon
-				Index 3: STRING - direction of reported movement
-				Index 4: ARRAY  - marker color
-				Index 5: STRING - marker time
-				Index 6: STRING - text alignment
-			*/
-            
-            // Draw the custom icon
-			_pos = _translatedUserMarker select 0;
-			_texture1 = _translatedUserMarker select 1;
-			_texture2 = _translatedUserMarker select 2;
-			_dir = _translatedUserMarker select 3;
-			_colour = _translatedUserMarker select 4;
-			_text = _translatedUserMarker select 5;
-			_align = _translatedUserMarker select 6;
-			
-			_control drawIcon [_texture1, _colour, _pos, cTabIconSize, cTabIconSize, 0, _text, 0, cTabTxtSize, "TahomaB", _align];
-			
-			if (_texture2 != "") then {
-				_control drawIcon [_texture2, _colour, _pos, cTabGroupOverlayIconSize, cTabGroupOverlayIconSize, 0, "", 0, cTabTxtSize, "TahomaB", "right"];
-			};
-
-			if (_dir < 360) then {
-				_arrowLength = cTabUserMarkerArrowSize * ctrlMapScale _control;
-				_secondPos = [_pos, _arrowLength, _dir] call BIS_fnc_relPos;
-				_control drawArrow [_pos, _secondPos, _colour];
-			};
-        } forEach (missionNamespace getVariable ["cTab_queue_Markers", []]);
-
-		private _lineColor = _control getVariable ["cTab_MapDrawing_drawColor", [0, 1, 0, 1]];
-		
-		{
-			// _x: ["c",[0,[[2431.51,1502.33],[2432.3,1500.74],[2434.69,1499.54],[2437.48,1497.95],[2440.66,1495.96],[2444.25,1494.77],[2449.02,1492.38],[2454.6,1490.39],[2460.97,1488.4],[2469.33,1484.41],[2478.09,1481.23],[2488.04,1477.25],[2500.38,1472.47],[2512.33,1467.29],[2525.87,1462.12],[2535.42,1457.34],[2548.56,1451.77],[2560.5,1445.79],[2569.66,1441.02],[2577.23,1436.64],[2583.6,1432.26],[2589.17,1428.28],[2593.15,1424.3],[2595.94,1421.91],[2598.73,1419.12],[2600.32,1416.73],[2601.91,1414.34],[2603.5,1412.75],[2604.3,1410.76],[2605.1,1409.56],[2605.89,1408.37],[2606.29,1407.97]],[0,0,1,1],32]]
-			_x params ["_encryptionKey", "_data"];
-			
-			_data params ["_transactionId", "_strokes", "_color", "_thickness"];
-
-			for "_i" from 0 to (count _strokes - 2) do {
-				_control drawLine [_strokes select _i, _strokes select (_i + 1), _color, _thickness];
-			};
-		} forEach (missionNamespace getVariable ["cTab_queue_Lines", []]);
+      [_control,false] call cTab_fnc_drawUserLines;
+      [_control,false] call cTab_fnc_drawUserMarkers;
     }];
 };
-
-// "cTab_queue_Markers" addPublicVariableEventHandler {
-//     params ["_varName", "_value"];
-//     // Update UI, markers, or local state on the client
-//     _cntrlScreen = _this select 0;
-// 	_display = ctrlParent _cntrlScreen;
-	
-// 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
-// 	cTabMapScale = ctrlMapScale _cntrlScreen;
-
-// 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
-// 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
-// };
 
 // Set up side specific encryption keys
 if (isNil "cTab_encryptionKey_west") then {
@@ -154,7 +89,7 @@ cTab_player = objNull;
 		cTabUAVlist = [];
 		cTabHcamlist = [];
 		call cTab_fnc_updateLists;
-		call cTab_fnc_updateUserMarkerList;
+		// call cTab_fnc_updateUserMarkerList;
 		// remove msg notification
 		cTabRscLayerMailNotification cutText ["", "PLAIN"];
 	};
@@ -814,6 +749,7 @@ cTabOnDrawbft = {
 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
 	cTabMapScale = ctrlMapScale _cntrlScreen;
 
+	[_cntrlScreen,true] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	
@@ -839,6 +775,7 @@ cTabOnDrawbftVeh = {
 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
 	cTabMapScale = ctrlMapScale _cntrlScreen;
 	
+	[_cntrlScreen,true] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	
@@ -872,6 +809,7 @@ cTabOnDrawbftTAD = {
 	_cntrlScreen ctrlMapAnimAdd [0, cTabMapScale, _playerPos];
 	ctrlMapAnimCommit _cntrlScreen;
 	
+	[_cntrlScreen,false] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,1] call cTab_fnc_drawBftMarkers;
 	
@@ -895,6 +833,7 @@ cTabOnDrawbftTADdialog = {
 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
 	cTabMapScale = ctrlMapScale _cntrlScreen;
 	
+	[_cntrlScreen,true] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,1] call cTab_fnc_drawBftMarkers;
 	
@@ -922,6 +861,7 @@ cTabOnDrawbftAndroid = {
 	cTabMapWorldPos = [_cntrlScreen] call cTab_fnc_ctrlMapCenter;
 	cTabMapScale = ctrlMapScale _cntrlScreen;
 
+	[_cntrlScreen,true] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	
@@ -952,6 +892,7 @@ cTabOnDrawbftAndroidDsp = {
 	_cntrlScreen ctrlMapAnimAdd [0, cTabMapScale, _playerPos];
 	ctrlMapAnimCommit _cntrlScreen;
 	
+	[_cntrlScreen,false] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	
@@ -974,6 +915,7 @@ cTabOnDrawbftmicroDAGRdsp = {
 	_cntrlScreen ctrlMapAnimAdd [0, cTabMapScale, _playerPos];
 	ctrlMapAnimCommit _cntrlScreen;
 	
+	[_cntrlScreen,false] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,cTabMicroDAGRmode] call cTab_fnc_drawBftMarkers;
 	
@@ -996,7 +938,8 @@ cTabOnDrawbftMicroDAGRdlg = {
 	_playerPos = getPosASL _veh;
 	_heading = direction _veh;
 	
-	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
+	[_cntrlScreen,true] call cTab_fnc_drawUserLines;
+	[_cntrlScreen,true] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,cTabMicroDAGRmode] call cTab_fnc_drawBftMarkers;
 	
 	// draw directional arrow at own location
@@ -1018,7 +961,8 @@ cTabOnDrawUAV = {
 	_cntrlScreen = _this select 0;
 	_display = ctrlParent _cntrlScreen;
 	_pos = getPosASL cTabActUav;
-	
+
+	[_cntrlScreen,false] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	
@@ -1043,6 +987,7 @@ cTabOnDrawHCam = {
 	_display = ctrlParent _cntrlScreen;
 	_pos = getPosASL _camHost;
 	
+	[_cntrlScreen,false] call cTab_fnc_drawUserLines;
 	[_cntrlScreen,false] call cTab_fnc_drawUserMarkers;
 	[_cntrlScreen,0] call cTab_fnc_drawBftMarkers;
 	

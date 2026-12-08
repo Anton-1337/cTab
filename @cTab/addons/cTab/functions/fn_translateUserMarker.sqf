@@ -35,7 +35,7 @@
 		[[1714.35,5716.82],0,0,0,"12:00"] call cTab_fnc_translateUserMarker;
 */
 
-params ["_markerData"];
+params ["_markerData", "_highlight"];
 
 private ["_pos","_markerIcon","_texture1","_markerSize","_texture2","_markerDir","_dir","_text","_align"];
 
@@ -58,6 +58,7 @@ _texture1 = call {
 	if (_markerIcon == 11) exitWith {"\cTab\img\o_inf_mat.paa"};
 	if (_markerIcon == 12) exitWith {"\cTab\img\o_inf_mmortar.paa"};
 	if (_markerIcon == 13) exitWith {"\cTab\img\o_inf_aa.paa"};
+	if (_markerIcon == 14) exitWith {"\A3\ui_f\data\map\markers\nato\o_installation.paa"};
 
 	if (_markerIcon == 20) exitWith {"\A3\ui_f\data\map\markers\military\join_CA.paa"};
 	if (_markerIcon == 21) exitWith {"\A3\ui_f\data\map\markers\military\circle_CA.paa"};
@@ -77,6 +78,7 @@ _texture1 = call {
 };
 
 _color = call {
+	if (_highlight) exitWith {cTabTADhighlightColour};
 	if ((count _markerData) > 6) exitWith {_markerData select 6};
 	if (_markerIcon < 20) exitWith {cTabColorRed};
 	if (_markerIcon < 30) exitWith {cTabColorGreen};

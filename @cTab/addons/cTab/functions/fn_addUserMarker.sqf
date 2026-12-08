@@ -17,36 +17,28 @@
 		BOOLEAN - Always TRUE
 	
 	Example:
-		// Client requesting marker addition and server receiving request
-		["bluefor",[[1714.35,5716.82],0,0,0,"12:00",player]]call cTab_fnc_addUserMarker;
-		
-		// Client receiving marker addition (from server)
-		["bluefor",[21,[[1714.35,5716.82],0,0,0,"12:00",player]],157]call cTab_fnc_addUserMarker;
+		["bluefor",21,[[1714.35,5716.82],0,0,0,"12:00",player]]call cTab_fnc_addUserMarker;
 */
 
-private ["_encryptionKey","_markerData","_transactionId"];
+params ["_encryptionKey", "_transactionId", "_markerData"];
 
-_encryptionKey = _this select 0;
-_markerData = _this select 1;
-_transactionId = _this select 2; // not set when initiated from client
+// If received on the server
+if (isServer) exitWith {
+	// Increase transaction ID
+	cTab_userMarkerTransactionId = cTab_userMarkerTransactionId + 1;
+	_transactionId = cTab_userMarkerTransactionId;
 
-call {
-	// If received on the server
-	if (isServer) exitWith {
-		if (isNil "_transactionId") then {
-			// Increase transaction ID
-			cTab_userMarkerTransactionId = cTab_userMarkerTransactionId + 1;
-			_transactionId = cTab_userMarkerTransactionId;
-
-			cTab_queue_Markers pushBack [_encryptionKey,[_transactionId,_markerData]];
-			publicVariable "cTab_queue_Markers";
-		};
-	};
+	// Store on server
+	cTab_UserMarkers pushBack [_encryptionKey, _transactionId, _markerData];
 	
-	// If received on a client, to be sent to the server
-	if (hasInterface) then {
-		[_this,"cTab_fnc_addUserMarker",false,false,true] call bis_fnc_MP;
-	};
+	// Send the new line to all connected clients. Support local play for easy testing.
+	private _target = [0, -2] select isDedicated;
+	[_encryptionKey, _transactionId, _markerData] remoteExec ["cTab_fnc_onUserAddedMarker", _target, false];
+};
+
+// Client sends request to server
+if (hasInterface) then {
+	[_encryptionKey, _transactionId, _markerData] remoteExec ["cTab_fnc_addUserMarker", 2, false];
 };
 
 true
