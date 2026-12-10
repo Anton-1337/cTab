@@ -17,7 +17,7 @@ cTabRscLayerMailNotification = ["cTab_mailNotification"] call BIS_fnc_rscLayer;
 
 // Set up dropdown variables
 cTabDropdownSelectedMapDrawingColor = [0, 0, 0, 1];
-cTabDropdownSelectedMapDrawingThickness = 16;
+cTabDropdownSelectedMapDrawingThickness = 8;
 
 // Set up user markers and lines
 cTab_UserLines = [];
