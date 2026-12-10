@@ -43,6 +43,12 @@ cTab_UserMarkers = [];
       [_control,false] call cTab_fnc_drawUserLines;
       [_control,false] call cTab_fnc_drawUserMarkers;
     }];
+
+	// Prevent waypoint marker from being placed
+	onMapSingleClick {
+		params ["_units", "_pos", "_alt", "_shift"];
+		_shift
+	};
 };
 
 // Set up side specific encryption keys
