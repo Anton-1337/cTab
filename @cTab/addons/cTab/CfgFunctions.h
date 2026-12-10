@@ -43,6 +43,7 @@ class CfgFunctions
       class dialogMarkerNameClickCancel{};
       class mapDrawing_OnLoad{};
 			class onIfKeyDown{};
+      class onIfKeyUp{};
 			class onIfClose{};
 			class onIfOpen{};
       class onUserAddedLine{};

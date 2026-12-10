@@ -7,6 +7,7 @@
 // keys.sqf parses the userconfig
 #include "functions\keys.sqf"
 #include "\cTab\shared\cTab_gui_macros.hpp"
+#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 // Exit if this is machine has no interface, i.e. is a headless client (HC)
 if (!hasInterface) exitWith {};
@@ -31,10 +32,13 @@ cTab_UserMarkers = [];
     [] remoteExec ["cTab_fnc_requestUserMarkers", 2];
 };
 
+cTab_MapCtrlHeld = false;
+
 // Wait until the main map display (ID 12) is created
 [] spawn {
     waitUntil { !isNull (findDisplay 12) };
-    
+	
+	// Get the regular map control in order to draw user lines and markers
     private _regularMapCtrl = (findDisplay 12) displayCtrl 51;
     
     _regularMapCtrl ctrlAddEventHandler ["Draw", {
@@ -44,10 +48,15 @@ cTab_UserMarkers = [];
       [_control,false] call cTab_fnc_drawUserMarkers;
     }];
 
-	// Prevent waypoint marker from being placed
+	// Prevent waypoint marker from being placed when holding ctrl
 	onMapSingleClick {
-		params ["_units", "_pos", "_alt", "_shift"];
-		_shift
+		params ["_pos", "_units", "_shift", "_alt"];
+
+		private _return = false;
+		
+		if (_shift) then { _return = cTab_MapCtrlHeld; };
+
+		_return
 	};
 };
 

@@ -22,6 +22,7 @@ class cTab_Android_dlg {
 	onLoad = "_this call cTab_fnc_onIfOpen;";
 	onUnload = "[] call cTab_fnc_onIfclose;";
 	onKeyDown = "_this call cTab_fnc_onIfKeyDown;";
+	onKeyUp = "_this call cTab_fnc_onIfKeyUp;";
 	objects[] = {};
 	class controlsBackground
 	{

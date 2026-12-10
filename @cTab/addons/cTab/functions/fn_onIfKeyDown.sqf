@@ -85,4 +85,8 @@ if (_dikCode == DIK_DELETE && {cTabCursorOnMap}) exitWith {
 	true
 };
 
+if (_dikCode in [DIK_LCONTROL, DIK_RCONTROL]) then {
+	cTab_MapCtrlHeld = true;
+};
+
 false
