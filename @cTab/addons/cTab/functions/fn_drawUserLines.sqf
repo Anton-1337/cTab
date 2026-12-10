@@ -45,9 +45,16 @@ private _cursorMarkerTransactionId = if (ctrlIDD ctrlParent _control != 1776134 
 // Draw player strokes while drawing
 if (player getVariable ["cTab_MapDrawing_isDrawing", false]) then {
     private _strokes = player getVariable ["cTab_MapDrawing_currentStroke", []];
-    for "_i" from 0 to (count _strokes - 2) do {
-        _control drawLine [_strokes select _i, _strokes select (_i + 1), cTabDropdownSelectedMapDrawingColor, cTabDropdownSelectedMapDrawingThickness];
-    };
+	
+	if (count _strokes > 0 && player getVariable ["cTab_MapDrawing_isStraight", false]) then {
+		_control drawLine [_strokes select 0, player getVariable ["cTab_MapDrawing_cursorPos", [0,0]], cTabDropdownSelectedMapDrawingColor, cTabDropdownSelectedMapDrawingThickness];
+	} else {
+		if (count _strokes > 1) then {
+			for "_i" from 0 to (count _strokes - 2) do {
+				_control drawLine [_strokes select _i, _strokes select (_i + 1), cTabDropdownSelectedMapDrawingColor, cTabDropdownSelectedMapDrawingThickness];
+			};
+		};
+	};
 };
 
 true
