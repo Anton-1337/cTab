@@ -4,8 +4,8 @@ lbClear _ctrl;
 
 // Format: [Display Text, Procedural Color Texture, Value to save to global var]
 private _thicknesses = [
-    ["Thin",  "#(argb,8,8,3)color(0,0,0,1)", "16"],
-	["Thick", "#(argb,8,8,3)color(0,0,0,1)", "32"]
+    ["Thin",  "#(argb,8,8,3)color(0,0,0,1)", "8"],
+	["Thick", "#(argb,8,8,3)color(0,0,0,1)", "16"]
 ];
 
 {
