@@ -30,7 +30,7 @@ _targetOffSet = [];
 // see if given unit name is still in the list of units with valid helmet cams
 {
 	if (_data == str _x) exitWith {_newHost = _x;};
-} count cTabHcamlist;
+} forEach cTabHcamlist;
 
 call {
 	// should unit not be in a vehicle

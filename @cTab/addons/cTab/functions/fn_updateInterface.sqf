@@ -413,7 +413,7 @@ if (isNil "_mode") then {
 						_previousMapCtrl = _display displayCtrl _previousMapIDC;
 						if (ctrlShown _previousMapCtrl) exitWith {};
 						_previousMapCtrl = controlNull;
-					} count _mapTypes;
+					} forEach _mapTypes;
 					// See if _targetMapCtrl is already being shown
 					if ((!ctrlShown _targetMapCtrl) && (_targetMapCtrl != _previousMapCtrl)) then {
 						// Update _targetMapCtrl to scale and position of _previousMapCtrl
@@ -427,7 +427,7 @@ if (isNil "_mode") then {
 					if (_x select 0 != _targetMapName) then {
 						(_display displayCtrl (_x select 1)) ctrlShow false;
 					};
-				} count _mapTypes;
+				} forEach _mapTypes;
 				
 				// Update OSD element if it exists
 				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_MAP_TGGL;
@@ -477,7 +477,7 @@ if (isNil "_mode") then {
 						if (!isNull _osdCtrl) then {
 							_osdCtrl ctrlShow cTabDrawMapTools;
 						};
-					} count [IDC_CTAB_OSD_HOOK_GRID,IDC_CTAB_OSD_HOOK_DIR,IDC_CTAB_OSD_HOOK_DST,IDC_CTAB_OSD_HOOK_ELEVATION];
+					} forEach [IDC_CTAB_OSD_HOOK_GRID,IDC_CTAB_OSD_HOOK_DIR,IDC_CTAB_OSD_HOOK_DST,IDC_CTAB_OSD_HOOK_ELEVATION];
 				};
 				_osdCtrl = _display displayCtrl IDC_CTAB_OSD_HOOK_TGGL1;
 				if (!isNull _osdCtrl) then {
@@ -513,7 +513,7 @@ if (isNil "_mode") then {
 						_index = _uavListCtrl lbAdd format ["%1:%2 (%3)",groupId group _x,[_x] call CBA_fnc_getGroupIndex,getText (configfile >> "cfgVehicles" >> typeOf _x >> "displayname")];
 						_uavListCtrl lbSetData [_index,str _x];
 					};
-				} count cTabUAVlist;
+				} forEach cTabUAVlist;
 				lbSort [_uavListCtrl, "ASC"];
 				if (_data != "") then {
 					// Find last selected UAV and select if found
@@ -542,7 +542,7 @@ if (isNil "_mode") then {
 				{
 					_index = _hcamListCtrl lbAdd format ["%1:%2 (%3)",groupId group _x,[_x] call CBA_fnc_getGroupIndex,name _x];
 					_hcamListCtrl lbSetData [_index,str _x];
-				} count cTabHcamlist;
+				} forEach cTabHcamlist;
 				lbSort [_hcamListCtrl, "ASC"];
 				if (_data != "") then {
 					// Find last selected hCam and select if found

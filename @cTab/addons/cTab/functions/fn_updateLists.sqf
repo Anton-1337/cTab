@@ -64,7 +64,7 @@ Else, search through the group and use the first member we find equipped with a 
 			if ([leader _x,["ItemcTab","ItemAndroid"]] call cTab_fnc_checkGear) exitWith {_leader = leader _x;};
 			{
 				if ([_x,["ItemcTab","ItemAndroid"]] call cTab_fnc_checkGear) exitWith {_leader = _x;};
-			} count units _x;
+			} forEach units _x;
 		};
 		if !(IsNull _leader) then {
 			_groupSize = count units _x;
@@ -94,7 +94,7 @@ Vehciles on our side, that are not empty and that player is not sitting in.
 			if (group _x == _playerGroup) then {
 				_groupID = str([_x] call CBA_fnc_getGroupIndex)
 			};
-			_name = groupID group _x;
+			_name = groupId group _x;
 		};
 		_iconA = "";
 		_iconB = "";

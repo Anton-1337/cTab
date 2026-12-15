@@ -26,7 +26,7 @@ _data = [_displayName,"uavCam"] call cTab_fnc_getSettings;
 // see if given UAV name is still in the list of valid UAVs
 {
 	if (_data == str _x) exitWith {_uav = _x;};
-} count cTabUAVlist;
+} forEach cTabUAVlist;
 
 if !(isNull _uav) exitWith {
 	_camPos = _this select 0;
