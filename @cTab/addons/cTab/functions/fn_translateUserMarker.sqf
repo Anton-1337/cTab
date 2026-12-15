@@ -72,7 +72,8 @@ _texture1 = call {
 	if (_markerIcon == 34) exitWith {"\A3\ui_f\data\map\markers\military\objective_CA.paa"}; // Objective
 	if (_markerIcon == 35) exitWith {"\a3\Ui_F_Curator\Data\CfgMarkers\minefield_ca.paa"}; // Minefield
 
-	if (_markerIcon == 40) exitWith {"\A3\ui_f\data\map\markers\handdrawn\dot_CA.paa"}; // Dot
+	// if (_markerIcon == 40) exitWith {"\A3\ui_f\data\map\markers\handdrawn\dot_CA.paa"}; // Dot
+	if (_markerIcon == 40) exitWith {"\A3\ui_f\data\map\markers\military\dot_CA.paa"}; // Dot
 
 	""
 };
