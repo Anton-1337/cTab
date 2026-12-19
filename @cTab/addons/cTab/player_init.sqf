@@ -36,17 +36,17 @@ cTab_MapCtrlHeld = false;
 
 // Wait until the main map display (ID 12) is created
 [] spawn {
-    waitUntil { !isNull (findDisplay 12) };
-	
-	// Get the regular map control in order to draw user lines and markers
-    private _regularMapCtrl = (findDisplay 12) displayCtrl 51;
-    
-    _regularMapCtrl ctrlAddEventHandler ["Draw", {
-        params ["_control"];
+  waitUntil { !isNull (findDisplay 12) };
 
-      [_control,false] call cTab_fnc_drawUserLines;
-      [_control,false] call cTab_fnc_drawUserMarkers;
-    }];
+  // Get the regular map control in order to draw user lines and markers
+  private _regularMapCtrl = (findDisplay 12) displayCtrl 51;
+  
+  _regularMapCtrl ctrlAddEventHandler ["Draw", {
+      params ["_control"];
+
+    [_control,false] call cTab_fnc_drawUserLines;
+    [_control,false] call cTab_fnc_drawUserMarkers;
+  }];
 
 	// Prevent waypoint marker from being placed when holding ctrl
 	onMapSingleClick {

@@ -1615,7 +1615,9 @@ class cTab_RscMapControl
   w = 0.80;
   h = 0.60;
 
-    moveOnEdges = 1;
+  showMarkers = 1;
+
+	moveOnEdges = 1;
 	shadow = 0;
 	ptsPerSquareSea = 5;
 	ptsPerSquareTxt = 3;
@@ -1676,6 +1678,15 @@ class cTab_RscMapControl
 	text = "#(argb,8,8,3)color(1,1,1,1)";
 	SizeEx = "(			(			(			((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
 	//size = "(			(			(			((safezoneW / safezoneH) min 1.2) / 1.2) / 25) * 1)";
+
+	class LineMarker
+	{
+		textureComboBoxColor = "#(argb,8,8,3)color(1,1,1,1)";
+		lineWidthThin = 0.008;
+		lineWidthThick = 0.014;
+		lineDistanceMin = 3e-005;
+		lineLengthMin = 5;
+	};
 
 	class Legend
 	{
@@ -1985,9 +1996,6 @@ class cTab_RscMapControl
 		coefMax = 1;
 		color[] = {0,0,0,1};
 	};
-
-
-
 };
 
 class cTab_MenuItem: cTab_ActiveText
